@@ -105,23 +105,6 @@ python -m streamlit run app/streamlit_app.py
 
 ---
 
-## 🧠 System Architecture
-
-### Recommendation Engine
-
-* Collaborative Filtering
-* Precomputed similarity matrix
-* Optimized top-N retrieval (`argpartition` ready)
-* Lazy loading of models (loaded only when needed)
-
-### Application Layer
-
-* Streamlit UI
-* Cached dataset loading (`st.cache_data`)
-* Efficient search with duplicate removal
-
----
-
 ## ⚙️ Tech Stack
 
 * **Language:** Python
@@ -135,23 +118,6 @@ python -m streamlit run app/streamlit_app.py
 
 ---
 
-## ⚡ Performance Optimizations
-
-* ✅ Lazy loading of `.pkl` models (reduces memory usage)
-* ✅ Cached dataset loading using `st.cache_data`
-* ✅ Removed duplicate search results (`drop_duplicates`)
-* ✅ Efficient similarity ranking
-
----
-
-## 🚨 Engineering Challenges Solved
-
-* Handling **large similarity matrices (MemoryError issues)**
-* Fixing **NaN title errors (`float` issues in `.lower()`)**
-* Eliminating **duplicate movie results in search**
-* Resolving **Python module path issues in Streamlit**
-
----
 
 ## 🔮 Future Enhancements
 
