@@ -17,7 +17,13 @@ st.set_page_config(
 @st.cache_data
 def load_data():
     file_path = os.path.join(BASE_DIR, "data", "processed", "movies_processed.csv")
-    return pd.read_csv(file_path)
+    df = pd.read_csv(file_path)
+
+    # 🔥 Fix: clean title column
+    df = df.dropna(subset=['title'])
+    df['title'] = df['title'].astype(str)
+
+    return df
 
 df = load_data()
 
@@ -42,7 +48,7 @@ top_movies = (
 )
 
 for movie in top_movies.index:
-    st.sidebar.write(f"⭐ {movie}")
+    st.sidebar.write(movie)
 
 # Dataset Stats
 st.sidebar.markdown("---")
@@ -62,7 +68,8 @@ with st.form("movie_form"):
 
     query = st.text_input("🔍 Search Movie")
 
-    movie_list = search_movies(query) if query else []
+    # 🔥 Fix: generate movie list properly
+    movie_list = search_movies(query, df) if query else []
 
     selected_movie = st.selectbox(
         "🎥 Select Movie",
